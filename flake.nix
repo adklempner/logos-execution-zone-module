@@ -42,7 +42,13 @@
           pkgs = mkPkgs system;
           llvmPkgs = pkgs.llvmPackages;
 
-          logosCore = logos-core.packages.${system}.default;
+          logosCore = pkgs.symlinkJoin {
+            name = "logos-cpp-sdk";
+            paths = [
+              logos-core.packages.${system}.logos-cpp-lib
+              logos-core.packages.${system}.logos-cpp-include
+            ];
+          };
           logosExecutionZoneWalletPackage = logos-execution-zone.packages.${system}.wallet;
 
           logosExecutionZoneWalletModulePackage = pkgs.stdenv.mkDerivation {
@@ -116,7 +122,13 @@
         let
           pkgs = mkPkgs system;
           pkg = self.packages.${system}.default;
-          logosCorePackage = logos-core.packages.${system}.default;
+          logosCorePackage = pkgs.symlinkJoin {
+            name = "logos-cpp-sdk";
+            paths = [
+              logos-core.packages.${system}.logos-cpp-lib
+              logos-core.packages.${system}.logos-cpp-include
+            ];
+          };
           logosExecutionZoneWalletPackage = logos-execution-zone.packages.${system}.wallet;
         in
         {
