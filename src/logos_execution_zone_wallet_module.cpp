@@ -189,7 +189,7 @@ LogosExecutionZoneWalletModule::~LogosExecutionZoneWalletModule() {
 // === Plugin Interface ===
 
 QString LogosExecutionZoneWalletModule::name() const {
-    return "liblogos_execution_zone_wallet_module";
+    return "logos_execution_zone";
 }
 
 QString LogosExecutionZoneWalletModule::version() const {

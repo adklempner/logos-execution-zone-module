@@ -152,9 +152,14 @@ add_library(logos_cpp_sdk INTERFACE)
 target_include_directories(logos_cpp_sdk INTERFACE "${SDK_INC}")
 
 # ---- Plugin ----
-set(PLUGIN_TARGET logos_execution_zone_wallet_module)
+# Target named logos_execution_zone (short) — qt_add_plugin produces
+# liblogos_execution_zone.dylib on macOS; PREFIX "" strips the lib so output
+# is logos_execution_zone.dylib (matching metadata.json:main, and short enough
+# to fit macOS's 104-char Unix socket path limit for QtRO LocalSocket names).
+set(PLUGIN_TARGET logos_execution_zone)
 
 qt_add_plugin(${PLUGIN_TARGET} CLASS_NAME LogosExecutionZoneWalletModule)
+set_target_properties(${PLUGIN_TARGET} PROPERTIES PREFIX "")
 
 target_sources(${PLUGIN_TARGET} PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/src/logos_execution_zone_wallet_module.cpp
